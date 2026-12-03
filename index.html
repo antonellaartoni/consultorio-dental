@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esmalte · Tu tratamiento, con precio claro y en cuotas</title>
+<meta name="description" content="Demo de Anto Dev: presupuesto odontológico en cuotas, plan mensual y turnos online para consultorios que atienden particular.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F4EF;--card:#FFFFFF;--ink:#10302E;--teal:#1F5E59;--mint:#CFEDE3;--mint2:#E8F6F0;--coral:#E07A5F;--line:#E3E0D8;--muted:#5F6E6A;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Instrument Serif",serif;font-size:30px;letter-spacing:.01em}
+.logo svg{width:30px;height:30px}
+.pill{font-size:13px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;color:var(--muted)}
+.hero{padding:26px 0 34px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(44px,6vw,76px);line-height:.98;letter-spacing:-.01em}
+h1 em{color:var(--teal)}
+.hero p{font-size:18px;color:var(--muted);max-width:430px}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.facts span{background:var(--mint2);color:var(--teal);font-weight:600;font-size:13px;padding:8px 12px;border-radius:10px}
+.grid{display:grid;grid-template-columns:1fr 380px;gap:26px;align-items:start;padding-bottom:60px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;margin-bottom:18px}
+.step h2{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:700;margin-bottom:4px}
+.step h2 b{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px}
+.step .sub{color:var(--muted);font-size:14px;margin:0 0 18px 40px}
+.treats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.t{cursor:pointer;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;text-align:left;transition:.15s;background:#fff}
+.t:hover{border-color:var(--teal)}
+.t.on{border-color:var(--teal);background:var(--mint2)}
+.t .ck{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;margin-top:1px;background:#fff}
+.t.on .ck{background:var(--teal);border-color:var(--teal)}
+.t.on .ck::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.t .nm{font-weight:600;font-size:15px}.t .ds{font-size:13px;color:var(--muted)}
+.t .pr{margin-left:auto;font-weight:700;font-size:15px;white-space:nowrap}
+.qty{display:none;align-items:center;gap:8px;margin-top:8px}
+.t.on .qty{display:flex}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700}
+.qty span{min-width:64px;text-align:center;font-size:13px;font-weight:600}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.p{border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;background:#fff}
+.p.on{border-color:var(--teal);background:var(--mint2)}
+.p .nm{font-weight:700}.p .ds{font-size:13px;color:var(--muted)}.p .am{margin-top:8px;font-weight:700;color:var(--teal)}
+.plan{margin-top:16px;border-radius:16px;background:var(--ink);color:#EAF5F1;padding:20px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.plan h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;line-height:1}
+.plan h3 em{color:var(--mint)}
+.plan ul{list-style:none;margin-top:10px;font-size:14px;display:grid;gap:4px;opacity:.9}
+.plan li::before{content:"✓ ";color:var(--mint);font-weight:700}
+.plan .save{margin-top:10px;font-size:14px;font-weight:600;color:var(--mint)}
+.sw{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.sw .price{font-weight:700;font-size:22px}.sw .price small{font-size:13px;font-weight:500;opacity:.8}
+.toggle{width:54px;height:30px;border-radius:99px;background:#3A5A57;position:relative;transition:.2s}
+.toggle::after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.toggle.on{background:var(--coral)}.toggle.on::after{left:28px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.d{flex:none;width:76px;border:1.5px solid var(--line);border-radius:14px;padding:10px 0;text-align:center;background:#fff}
+.d small{display:block;font-size:12px;color:var(--muted);text-transform:capitalize}.d b{font-size:22px}
+.d.on{border-color:var(--teal);background:var(--teal);color:#fff}.d.on small{color:var(--mint)}
+.hours{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}
+.h{border:1.5px solid var(--line);border-radius:10px;padding:9px 0;font-weight:600;font-size:14px;background:#fff}
+.h:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.h.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.rem{display:flex;gap:12px;align-items:center;margin-top:16px;background:var(--mint2);border-radius:12px;padding:12px 14px;font-size:14px;text-align:left;width:100%}
+.rem .ck{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--teal);display:grid;place-items:center;flex:none;background:#fff}
+.rem.on .ck{background:var(--teal)}.rem.on .ck::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+aside{position:sticky;top:20px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 40px -24px rgba(16,48,46,.35)}
+aside h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;margin-bottom:12px}
+.rows{display:grid;gap:8px;font-size:14px;max-height:220px;overflow:auto}
+.row{display:flex;justify-content:space-between;gap:10px}.row span:last-child{font-weight:600;white-space:nowrap}
+.empty{color:var(--muted);font-size:14px}
+.sep{height:1px;background:var(--line);margin:14px 0}
+.row.disc span:last-child{color:var(--coral)}
+.total{display:flex;justify-content:space-between;align-items:baseline}
+.total b{font-family:"Instrument Serif",serif;font-weight:400;font-size:44px;line-height:1}
+.cuota{margin-top:4px;font-size:15px;font-weight:600;color:var(--teal);text-align:right}
+.turno{margin-top:14px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px}
+.turno b{display:block}
+.wa{margin-top:16px;width:100%;background:#1F8F5F;color:#fff;font-weight:700;padding:15px;border-radius:14px;display:flex;justify-content:center;gap:10px;align-items:center;font-size:16px}
+.wa:disabled{opacity:.4;cursor:not-allowed}
+.note{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
+.why{padding:10px 0 70px}
+.why h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:44px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.c{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.c b{display:block;font-size:17px;margin-bottom:6px}.c p{font-size:14px;color:var(--muted)}
+.c i{font-style:normal;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--mint);margin-bottom:12px;font-size:19px}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;color:var(--muted)}
+footer a{color:var(--teal);font-weight:600}
+@media (max-width:900px){.hero,.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}aside{position:static}.hours{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.treats,.pay{grid-template-columns:1fr}.plan{grid-template-columns:1fr}.sw{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><svg viewBox="0 0 32 32" fill="none" stroke="#1F5E59" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4c-4 0-6 3-6 7 0 5 2 7 3 11 1 5 2 6 3.5 6 2 0 2-6 5.5-6s3.5 6 5.5 6c1.5 0 2.5-1 3.5-6 1-4 3-6 3-11 0-4-2-7-6-7-3 0-4 2-6 2s-3-2-6-2z"/></svg>Esmalte</div>
+  <span class="pill">Odontología particular · Palermo, CABA</span>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Tu tratamiento, con <em>precio claro</em> y en cuotas.</h1>
+  </div>
+  <div>
+    <p>Elegí lo que necesitás, mirá cuánto sale y cómo pagarlo, y reservá tu turno. Sin obra social y sin sorpresas.</p>
+    <div class="facts"><span>Hasta 3 cuotas sin interés</span><span>Plan mensual desde $18.000</span><span>Turnos en 48 h</span></div>
+  </div>
+</section>
+
+<div class="grid">
+<main>
+  <section class="step">
+    <h2><b>1</b>¿Qué necesitás?</h2>
+    <p class="sub">Si no sabés, elegí la consulta: en el diagnóstico te armamos el plan.</p>
+    <div class="treats" id="treats"></div>
+  </section>
+
+  <section class="step">
+    <h2><b>2</b>¿Cómo lo pagás?</h2>
+    <p class="sub">Precios de hoy. Podés pagar con transferencia, débito o tarjeta.</p>
+    <div class="pay" id="pay"></div>
+    <div class="plan">
+      <div>
+        <h3>Plan <em>Esmalte</em></h3>
+        <ul><li>2 controles y 1 limpieza al año, incluidos</li><li>15 % off en todos los tratamientos</li><li>Urgencias atendidas en 24 h</li></ul>
+        <div class="save" id="save"></div>
+      </div>
+      <div class="sw"><div class="price">$18.000 <small>/ mes</small></div><button class="toggle" id="planT" aria-label="Sumar el plan mensual"></button></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <h2><b>3</b>Elegí tu turno</h2>
+    <p class="sub">Horarios libres de los próximos días.</p>
+    <div class="days" id="days"></div>
+    <div class="hours" id="hours"></div>
+    <button class="rem on" id="rem"><span class="ck"></span><span id="remTxt"></span></button>
+  </section>
+</main>
+
+<aside>
+  <h3>Tu presupuesto</h3>
+  <div class="rows" id="rows"></div>
+  <div class="sep"></div>
+  <div class="total"><span>Total</span><b id="tot">$0</b></div>
+  <div class="cuota" id="cuota"></div>
+  <div class="turno" id="turno"></div>
+  <button class="wa" id="wa"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Reservar por WhatsApp</button>
+  <p class="note">Consultorio ficticio · precios de ejemplo</p>
+</aside>
+</div>
+
+<section class="why">
+  <h2>Lo que gana el consultorio</h2>
+  <div class="cards">
+    <div class="c"><i>📅</i><b>Menos turnos perdidos</b><p>El paciente reserva solo, ve los horarios libres y recibe el recordatorio del próximo control.</p></div>
+    <div class="c"><i>💳</i><b>Ingreso fijo todos los meses</b><p>El plan mensual reemplaza a la obra social: el paciente vuelve y el consultorio cobra aunque no haya tratamientos.</p></div>
+    <div class="c"><i>🧾</i><b>Presupuestos que se entienden</b><p>Precio por tratamiento, descuentos y cuotas a la vista. Menos "¿cuánto sale?" por mensaje.</p></div>
+  </div>
+</section>
+</div>
+<footer><div class="wrap">Esmalte es un consultorio ficticio. Demo de <a href="https://www.instagram.com/antodevar_/">Anto Dev</a> · webs y sistemas a medida.</div></footer>
+
+<script>
+const T=[
+ {id:"cons",nm:"Consulta y diagnóstico",ds:"Revisión completa y plan de tratamiento",pr:25000,inc:true},
+ {id:"limp",nm:"Limpieza y flúor",ds:"Sarro, pulido y flúor",pr:45000,inc:true},
+ {id:"arre",nm:"Arreglo de caries",ds:"Resina del color del diente",pr:60000,q:true},
+ {id:"cond",nm:"Tratamiento de conducto",ds:"Una pieza, con radiografías",pr:220000},
+ {id:"coro",nm:"Corona",ds:"Porcelana sobre metal",pr:380000},
+ {id:"blan",nm:"Blanqueamiento",ds:"En consultorio, una sesión",pr:260000},
+ {id:"plac",nm:"Placa de descanso",ds:"Para el bruxismo",pr:150000}
+];
+const P=[
+ {id:"cont",nm:"Contado",ds:"Transferencia o débito",f:.9,n:1,tag:"10 % off"},
+ {id:"c3",nm:"3 cuotas",ds:"Sin interés con tarjeta",f:1,n:3},
+ {id:"c6",nm:"6 cuotas",ds:"Con tarjeta",f:1.12,n:6}
+];
+const PLAN=18000,PLANOFF=.15;
+const S={sel:{},pay:"c3",plan:false,day:0,hour:null,rem:true};
+const $=id=>document.getElementById(id), m=n=>"$"+Math.round(n).toLocaleString("es-AR");
+
+// días hábiles
+const days=[];{let d=new Date();d.setHours(0,0,0,0);while(days.length<6){d.setDate(d.getDate()+1);if(d.getDay()&&d.getDay()<6)days.push(new Date(d))}}
+const HRS=["9:00","10:00","11:00","12:00","15:00","16:00","17:00","18:00","19:00","20:00","10:30","17:30"].sort((a,b)=>parseFloat(a.replace(":","."))-parseFloat(b.replace(":",".")));
+const taken=(di,hi)=>((di*7+hi*3)%5)===0||((di+hi)%4===1&&hi>6);
+
+function renderTreats(){
+ $("treats").innerHTML=T.map(t=>{const q=S.sel[t.id];return`<div role="button" tabindex="0" class="t ${q?"on":""}" data-t="${t.id}"><span class="ck"></span><span><span class="nm">${t.nm}</span><br><span class="ds">${t.ds}</span>${t.q?`<span class="qty"><button data-q="-1" data-t="${t.id}">−</button><span>${q||1} ${(q||1)>1?"piezas":"pieza"}</span><button data-q="1" data-t="${t.id}">+</button></span>`:""}</span><span class="pr">${m(t.pr)}${t.q?"<small style='font-weight:500;font-size:12px'> c/u</small>":""}</span></div>`}).join("");
+}
+function sums(){
+ const items=T.filter(t=>S.sel[t.id]).map(t=>({...t,q:S.sel[t.id],sub:t.pr*S.sel[t.id]}));
+ const base=items.reduce((a,i)=>a+i.sub,0);
+ let off=0;if(S.plan)items.forEach(i=>off+=i.inc?i.sub:i.sub*PLANOFF);
+ const p=P.find(x=>x.id===S.pay), net=base-off, total=net*p.f;
+ const planSave=items.reduce((a,i)=>a+(i.inc?i.sub:i.sub*PLANOFF),0);
+ return{items,base,off,net,total,p,planSave};
+}
+function render(){
+ renderTreats();const s=sums();
+ $("pay").innerHTML=P.map(p=>{const t=s.net*p.f;return`<button class="p ${S.pay===p.id?"on":""}" data-p="${p.id}"><div class="nm">${p.nm}${p.tag?` <small style="color:var(--coral)">${p.tag}</small>`:""}</div><div class="ds">${p.ds}</div><div class="am">${s.net?(p.n>1?`${p.n} × ${m(t/p.n)}`:m(t)):"—"}</div></button>`}).join("");
+ $("planT").classList.toggle("on",S.plan);
+ $("save").textContent=s.planSave>PLAN?`En este tratamiento ahorrás ${m(s.planSave)}: más que ${Math.max(1,Math.floor(s.planSave/PLAN))} ${Math.floor(s.planSave/PLAN)>1?"meses":"mes"} del plan.`:s.items.length?`Con el plan, este tratamiento te ahorra ${m(s.planSave)}.`:"Elegí un tratamiento para ver cuánto ahorrás.";
+ $("rows").innerHTML=s.items.length?s.items.map(i=>`<div class="row"><span>${i.nm}${i.q>1?` × ${i.q}`:""}</span><span>${m(i.sub)}</span></div>`).join("")+(S.plan?`<div class="row disc"><span>Plan Esmalte (incluidos y 15 % off)</span><span>−${m(s.off)}</span></div><div class="row"><span>Plan mensual</span><span>${m(PLAN)}/mes</span></div>`:"")+(s.p.f!==1?`<div class="row ${s.p.f<1?"disc":""}"><span>${s.p.f<1?"Pago contado (10 % off)":"Recargo 6 cuotas"}</span><span>${s.p.f<1?"−":"+"}${m(Math.abs(s.total-s.net))}</span></div>`:""):`<p class="empty">Elegí al menos un tratamiento.</p>`;
+ $("tot").textContent=m(s.total);
+ $("cuota").textContent=s.total&&s.p.n>1?`o ${s.p.n} cuotas de ${m(s.total/s.p.n)}`:s.total?"en un pago":"";
+ $("days").innerHTML=days.map((d,i)=>`<button class="d ${S.day===i?"on":""}" data-d="${i}"><small>${d.toLocaleDateString("es-AR",{weekday:"short"})}</small><b>${d.getDate()}</b></button>`).join("");
+ $("hours").innerHTML=HRS.map((h,i)=>`<button class="h ${S.hour===h?"on":""}" data-h="${h}" ${taken(S.day,i)?"disabled":""}>${h}</button>`).join("");
+ const nx=new Date(days[S.day]);nx.setMonth(nx.getMonth()+6);
+ $("remTxt").innerHTML=`Recordame el próximo control por WhatsApp <b>(${nx.toLocaleDateString("es-AR",{month:"long",year:"numeric"})})</b>`;
+ $("rem").classList.toggle("on",S.rem);
+ const dl=days[S.day].toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});
+ $("turno").innerHTML=S.hour?`<b>Turno: ${dl}, ${S.hour} h</b>${S.rem?"Con recordatorio del próximo control":"Sin recordatorio"}`:`<b>Sin turno todavía</b>Elegí un día y un horario.`;
+ $("wa").disabled=!(s.items.length&&S.hour);
+}
+document.addEventListener("click",e=>{
+ const q=e.target.closest("[data-q]");if(q){e.stopPropagation();const id=q.dataset.t;S.sel[id]=Math.max(1,Math.min(8,(S.sel[id]||1)+ +q.dataset.q));return render()}
+ const t=e.target.closest("[data-t]");if(t){const id=t.dataset.t;S.sel[id]?delete S.sel[id]:S.sel[id]=1;return render()}
+ const p=e.target.closest("[data-p]");if(p){S.pay=p.dataset.p;return render()}
+ const d=e.target.closest("[data-d]");if(d){S.day=+d.dataset.d;S.hour=null;return render()}
+ const h=e.target.closest("[data-h]");if(h&&!h.disabled){S.hour=h.dataset.h;return render()}
+ if(e.target.closest("#planT")){S.plan=!S.plan;return render()}
+ if(e.target.closest("#rem")){S.rem=!S.rem;return render()}
+ if(e.target.closest("#wa")){const s=sums(),dl=days[S.day].toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});
+  const txt=`Hola Esmalte! Quiero reservar un turno.\n\nTratamiento:\n${s.items.map(i=>`• ${i.nm}${i.q>1?` × ${i.q}`:""}`).join("\n")}\n\nPago: ${s.p.nm}${s.p.n>1?` (${s.p.n} × ${m(s.total/s.p.n)})`:""}\nTotal estimado: ${m(s.total)}${S.plan?"\nQuiero sumar el Plan Esmalte ($18.000/mes)":""}\n\nTurno: ${dl}, ${S.hour} h${S.rem?"\nRecordame el próximo control 🙌":""}`;
+  window.open("https://wa.me/5491100000000?text="+encodeURIComponent(txt),"_blank")}
+});
+if(location.hash==="#demo"){S.sel={cons:1,arre:2,cond:1};S.plan=true;S.hour=null;const i=HRS.findIndex((h,k)=>!taken(0,k)&&k>2);S.hour=HRS[i]}
+render();
+</script>
+</body>
+</html>

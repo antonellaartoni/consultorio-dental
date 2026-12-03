@@ -1,0 +1,9 @@
+{
+  "name": "consultorio-dental",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Presupuesto odontológico en cuotas, plan mensual y turnos online para consultorios particulares (demo de Anto Dev)",
+  "scripts": {
+    "start": "npx --yes serve -l 8784 ."
+  }
+}
